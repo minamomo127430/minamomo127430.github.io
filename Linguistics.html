@@ -1,176 +1,326 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>語言學</title>
-    
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語言學</title>
 
-    <style>
-        .side-quote {
-            position: fixed;
-            top: 20%;
-            width: 30px;
-            writing-mode: vertical-rl;
-            text-orientation: upright;
-            font-family: "Noto Serif SC", "SimSun", serif;
-            font-size: 1.1rem;
-            color: #8b5a5a;
-            letter-spacing: 0.5em;
-            opacity: 0.5;
-            z-index: 0;
-        }
-        
-        .quote-left { left: 3%; border-left: 1px solid rgba(216, 138, 138, 0.3); padding-left: 10px; }
-        .quote-right { right: 3%; border-right: 1px solid rgba(216, 138, 138, 0.3); padding-right: 10px; }
-        
-        @media (max-width: 1200px) {
-            .side-quote { display: none; }
-        }
+<style>
+*{box-sizing:border-box}
 
-        :root {
-            --accent-color: #e8a87c;
-            --bg-color: #fff5f5;
-            --text-color: #5d5d5d;
-            --link-color: #d88a8a;
-        }
+html{scroll-behavior:smooth}
 
-        body {
-            background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%);
-            background-attachment: fixed;
-            font-family: "Arial", "Microsoft YaHei", "微软雅黑", sans-serif;
-            line-height: 1.8;
-            color: var(--text-color);
-            margin: 0;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-        }
+body{
+  margin:0;
+  background:#fff;
+  color:#111;
+  font:17px/1.6 Arial,Helvetica,sans-serif;
+}
 
-        .container {
-            max-width: 850px;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 50px 60px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
+a{color:inherit}
 
-        .container::before {
-            content: "✿";
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2rem;
-            color: #ffb6c1;
-            opacity: 0.5;
-        }
+/* Navigation */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  height:65px;
+  background:#fff;
+  border-bottom:1px solid #eee;
+}
 
-        h1 { 
-            text-align: center;
-            font-weight: normal;
-            color: #8b5a5a;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 20px;
-            letter-spacing: 2px;
-        }
+.nav-inner{
+  width:58%;
+  height:100%;
+  margin:auto;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:28px;
+}
 
-        .institution { 
-            text-align: center;
-            font-style: italic; 
-            font-size: 0.95em;
-            margin-bottom: 40px; 
-        }
+nav a{
+  font-size:18px;
+  text-decoration:none;
+}
 
-        h2 { 
-            color: #a67c7c; 
-            margin-top: 40px; 
-            border-bottom: 1px dashed #d88a8a; 
-            display: inline-block;
-            padding-bottom: 5px;
-        }
+nav a:first-child{
+  color:#6c8ba3;
+}
 
-        h3 { 
-            color: #b5838d; 
-            margin-top: 25px;
-            font-size: 1.2em;
-        }
+nav a:hover{
+  color:#6c8ba3;
+}
 
-        ul { list-style-type: "❧ "; padding-left: 20px; }
+/* Main */
+main{
+  width:58%;
+  margin:auto;
+  padding-top:65px;
+}
 
-        a { 
-            color: var(--link-color); 
-            text-decoration: none; 
-            transition: 0.3s;
-            border-bottom: 1px solid transparent;
-        }
+/* About */
+.intro{
+  padding:45px 0 40px;
+}
 
-        a:hover { 
-            color: #c94c4c;
-            border-bottom: 1px solid #c94c4c;
-        }
+h1{
+  margin:0;
+  font-size:44px;
+  font-weight:300;
+  line-height:1.15;
+  letter-spacing:-1.2px;
+}
 
-        .lang-support {
-            font-size: 0.85em;
-            text-align: right;
-            color: #999;
-        }
+h1 strong{
+  font-weight:700;
+}
 
-        .update-date { color: #b5838d; font-family: monospace; }
+.affiliation{
+  margin:8px 0 22px;
+  font-size:18px;
+}
 
-        hr { border: 0; height: 1px; background: linear-gradient(to right, transparent, #d88a8a, transparent); margin: 40px 0; }
+.affiliation a{
+  color:#547b99;
+  text-decoration:none;
+}
 
-        footer { font-size: 0.8em; color: #aaa; text-align: center; }
+p{
+  max-width:760px;
+  margin:0 0 18px;
+}
 
-        @media (max-width: 600px) {
-            .container { padding: 30px 20px; }
-        }
-    </style>
+/* Sections */
+section:not(.intro){
+  padding:40px 0;
+  border-top:1px solid #eee;
+}
+
+h2{
+  margin:0 0 16px;
+  font-size:32px;
+  font-weight:600;
+}
+
+.link{
+  font-size:18px;
+  text-decoration:none;
+}
+
+.link:hover{
+  color:#547b99;
+}
+
+/* Footer */
+footer{
+  width:100%;
+  margin-top:0;
+  border-top:1px solid #eee;
+  text-align:center;
+}
+
+.footer-contact{
+  width:58%;
+  margin:auto;
+  padding:50px 0 42px;
+}
+
+.email-icon{
+  display:inline-block;
+  width:56px;
+  height:42px;
+  text-decoration:none;
+  transition:opacity .2s ease;
+}
+
+.email-icon:hover{
+  opacity:.65;
+}
+
+.email-icon svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.footer-meta{
+  border-top:1px solid #eee;
+  padding:28px 0 35px;
+}
+
+.footer-meta p{
+  max-width:none;
+  margin:0;
+  color:#777;
+  font-size:14px;
+  text-align:center;
+}
+
+.last-updated{
+  margin-top:6px !important;
+}
+
+/* Mobile */
+@media(max-width:850px){
+
+  .nav-inner,
+  main,
+  .footer-contact{
+    width:calc(100% - 40px);
+  }
+
+  .nav-inner{
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px 20px;
+  }
+
+  nav{
+    height:auto;
+  }
+
+  nav a{
+    font-size:16px;
+  }
+
+  main{
+    padding-top:105px;
+  }
+
+  h1{
+    font-size:40px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<div class="side-quote quote-right">昔からそこにあったものをたまたま见つけただけであると。</div>
+<nav>
+  <div class="nav-inner">
 
-<div class="container">
+    <a href="#about">
+      主頁 About
+    </a>
 
-    <h1>✿ 語言學 ✿</h1>
+    <a
+      href="https://minamomo127430.github.io/SimplifiedChinese.html"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      數學 Mathematics
+    </a>
+
+    <a
+      href="https://minamomo127430.github.io/Linguistics.html"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      語言學 Linguistics
+    </a>
+
+  </div>
+</nav>
+
+
+<main>
+
+  <div class="container">
+
+    <h1>語言學</h1>
 
     <p>
-        <li><strong>本頁所有公開內容無任何AI工具使用, 同時不允許作為任何AI訓練材料.</strong></li>
+      <li><strong>本頁所有公開內容無任何AI工具使用, 同時不允許作為任何AI訓練材料.</strong></li>
     </p>
 
     <h3>普通語言學</h3>
     <u1>
-        <li><a href="语言学概论笔记.pdf">語言學概論</a></li>
-        <li>語音學概論</li>
+      <li><a href="语言学概论笔记.pdf">語言學概論</a></li>
+      <li>語音學概論</li>
     </u1>
 
     <h3>漢語語言學</h3>
     <u1>
-        <li>音韻學</li>
-        <li>漢語方言學</li>
+      <li>音韻學</li>
+      <li>漢語方言學</li>
     </u1>
+
+    <h3>日語語言學</h3>
 
     <h3>古文字學學</h3>
     <u1>
-        <li>古文字學</li>
+      <li>古文字學</li>
     </u1>
 
     <h2>更新记录 Updating Records</h2>
     <ul>
-        <li><span class="update-date">2026.12.14</span> 完成主頁初步建設.</li>
+      <li><span class="update-date">2026.12.14</span> 完成主頁初步建設.</li>
     </ul>
 
     <hr>
+
     <footer>
-        <p>© 2026 Minamomo | ✿</p>
+      <p>© 2026 Minamomo | ✿</p>
     </footer>
-</div>
+
+  </div>
+
+</main>
+
+
+<!-- Footer -->
+<footer>
+
+  <div class="footer-contact">
+
+    <a
+      class="email-icon"
+      href="mailto:minamomo@sjtu.edu.cn"
+      aria-label="Email"
+      title="Email"
+    >
+      <svg
+        viewBox="0 0 80 60"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="1"
+          y="1"
+          width="78"
+          height="58"
+          rx="7"
+          fill="#000000"
+        />
+
+        <path
+          d="M4 6 L40 35 L76 6"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+
+  </div>
+
+  <div class="footer-meta">
+
+    <p>
+      © 2026 Zhihao Hu
+    </p>
+
+    <p class="last-updated">
+      Last Updated: October 7, 2026
+    </p>
+
+  </div>
+
+</footer>
 
 </body>
 </html>
